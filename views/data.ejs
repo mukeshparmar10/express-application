@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Data</title>
+	<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+	<script>
+		function getData(id)
+		{
+			$("#id").val($("#id"+id).text());
+			$("#username").val($("#username"+id).text());
+			$("#password").val($("#password"+id).text());
+			$("#save").hide();
+			$("#update").show();
+		}
+		function saveData()
+		{
+			if($("#username").val()=="")
+			{
+				alert("Please enter username");
+				$("#username").focus();
+				return false;
+			}
+			else
+			{
+				var username = $("#username").val();
+			}
+			if($("#password").val()=="")
+			{
+				alert("Please enter password");
+				$("#password").focus();
+				return false;
+			}
+			else
+			{
+				var password = $("#password").val();
+			}
+
+			var data = JSON.stringify({"username":username, "password" :password});
+
+			$.ajax({
+				method: "POST",
+				url: "/data",
+				type: "json",
+				data: data,
+				contentType: "application/json",
+				success:function(result){
+					location.href = "/data";
+				}
+			});
+		}
+
+		function updateData()
+		{
+			if($("#id").val()=="")
+			{
+				alert("No data selected for update");				
+				return false;
+			}
+			else
+			{
+				var id = $("#id").val();
+			}
+			if($("#username").val()=="")
+			{
+				alert("Please enter username");
+				$("#username").focus();
+				return false;
+			}
+			else
+			{
+				var username = $("#username").val();
+			}
+			if($("#password").val()=="")
+			{
+				alert("Please enter password");
+				$("#password").focus();
+				return false;
+			}
+			else
+			{
+				var password = $("#password").val();
+			}
+
+			var data = JSON.stringify({"id":id,"username":username, "password" :password});
+
+			$.ajax({
+				method: "PUT",
+				url: "/data",
+				type: "json",
+				data: data,
+				contentType: "application/json",
+				success:function(result){
+					location.href = "/data";
+				}
+			});
+		}
+
+		function deleteData(id)
+		{
+			$.ajax({
+				method:"DELETE",
+				url: "/data/" + id,
+				type: "json",				
+				contentType: "application/json",
+				success:function(result){
+					location.href = "/data";
+				}
+			})
+		}
+	</script>
+</head>
+<body>
+<%- include('header') %>
+<h1>Data Page</h1>
+<table border="0" cellpadding="5px">
+	<tr><td>Username:</td><td><input type="text" id="username" maxlength="20" /></td></tr>
+	<tr><td>Password:</td><td><input type="text" id="password" maxlength="20" /></td></tr>
+	<tr><td><input type="hidden" id="id" value="" /></td><td><input id="save" type="button" value="Save" onclick="saveData()" /><input id="update" type="button" value="Update" onclick="updateData()" style="display: none;" /></td></tr>
+</table>
+<table border="1px" cellspacing="0px" cellpadding="5px" align="center" width="100%">
+	<tr align="center" bgcolor="#f1f1f1">
+		<th>ID</th>
+		<th>Username</th>
+		<th>Password</th>
+		<th>Delete</th>
+	</tr>
+<% for(let i=0;i<result.length;i++){ %>
+	<tr align="center" onclick="getData(<%= result[i].ID %>)">
+		<td id="id<%= result[i].ID %>"><%= result[i].ID %></td>
+		<td id="username<%= result[i].ID %>"><%= result[i].Username %></td>
+		<td id="password<%= result[i].ID %>"><%= result[i].Password %></td>
+		<td><input type="button" value="Delete" onclick="deleteData(<%= result[i].ID %>)"/></td>
+	</tr>
+<% } %>
+</table>
+<%- include('footer') %>
+</body>
+</html>

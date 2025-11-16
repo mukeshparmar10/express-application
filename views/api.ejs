@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>API</title>
+</head>
+<body>
+<%- include('header') %>
+<h1>API Page</h1>
+<% for(let item of data) { %>
+	<%= item.id %>	
+<%} %>
+
+
+<%- include('footer') %>
+</body>
+</html>
